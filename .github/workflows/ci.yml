@@ -7,13 +7,16 @@
     branches:
       - main
 
+permissions:
+  contents: read
+
 jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
       # Check out the repository so the analyzer can inspect source files; adjust if you need submodules.
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       # Install the PowerShell analyzer locally; add a version pin if you need stricter reproducibility.
       - name: Install PSScriptAnalyzer
@@ -32,7 +35,7 @@ jobs:
     steps:
       # Check out the repository before running tests; keep this step if you add test fixtures or modules.
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       # Install Pester 5.x for CI test execution; update the minimum version if your suite needs newer features.
       - name: Install Pester
@@ -47,7 +50,7 @@ jobs:
       # Upload the XML test report so CI logs and artifacts stay available for troubleshooting.
       - name: Upload test results
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: pester-test-results
           path: ./TestResults.xml
@@ -57,13 +60,13 @@ jobs:
     steps:
       # Check out full history so TruffleHog can inspect commits as well as the working tree.
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           fetch-depth: 0
 
       # Scan the repository for verified secrets; narrow the path if you want to scope the scan.
       - name: Run TruffleHog
-        uses: trufflesecurity/trufflehog@v3.82.13
+        uses: trufflesecurity/trufflehog@1aa1871f9ae24a8c8a3a48a9345514acf42beb39 # v3.82.13
         with:
           path: ./
           only-verified: true
